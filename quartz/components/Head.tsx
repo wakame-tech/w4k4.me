@@ -35,6 +35,10 @@ export default (() => {
       (e) => e.name === CustomOgImagesEmitterName,
     )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
+    const ogImageExt = (getFileExtension(ogImageDefaultPath) ?? ".png").replace(/^\./, "")
+    // Blog posts are articles; every other page is part of the site.
+    const isArticle = fileData.slug?.startsWith("blog/") ?? false
+    const publishedTime = fileData.dates?.published ?? fileData.dates?.created
 
     const coreStylesheet = css[0]?.content
     const coreScript = js.find(
@@ -62,24 +66,27 @@ export default (() => {
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:site_name" content={cfg.pageTitle} />
+        <meta property="og:locale" content="ja_JP" />
         <meta property="og:title" content={title} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={isArticle ? "article" : "website"} />
+        {isArticle && publishedTime && (
+          <meta property="article:published_time" content={publishedTime.toISOString()} />
+        )}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta property="og:description" content={description} />
-        <meta property="og:image:alt" content={description} />
 
         {!usesCustomOgImage && (
           <>
             <meta property="og:image" content={ogImageDefaultPath} />
             <meta property="og:image:url" content={ogImageDefaultPath} />
             <meta name="twitter:image" content={ogImageDefaultPath} />
-            <meta
-              property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
-            />
+            <meta property="og:image:type" content={`image/${ogImageExt}`} />
+            <meta property="og:image:width" content="2400" />
+            <meta property="og:image:height" content="1260" />
+            <meta property="og:image:alt" content={cfg.baseUrl ?? cfg.pageTitle} />
           </>
         )}
 
