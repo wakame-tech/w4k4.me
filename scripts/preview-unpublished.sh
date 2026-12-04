@@ -27,4 +27,4 @@ cd "$work"
 # (syntax highlighting is the slowest to start), and ~300 files are too few
 # to pay that back (daily/ adds ~1,500 more; try --concurrency 4 if that
 # gets slow). Pass --concurrency N to override.
-npx quartz build --serve --concurrency 1 -d content/wiki -o "$work/public" "$@"
+npx quartz build --serve --watch --concurrency 1 -d content/wiki -o "$work/public" "$@"
