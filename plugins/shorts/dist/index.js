@@ -394,6 +394,11 @@ const renderPage = (cfg, slug) => {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="robots" content="noindex">
+<!-- Gen Interface JP (https://gen.typesetting.jp/), same as the rest of the site -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/700.css">
 <script>
 (() => {
   const root = document.documentElement
@@ -412,7 +417,7 @@ const renderPage = (cfg, slug) => {
    at this size. Image cards stay dark in both themes. */
 #shorts, #shorts * { box-sizing: border-box; }
 #shorts { position:fixed; inset:0; z-index:0; margin:0; background:var(--bg); color:var(--fg);
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-family: "Gen Interface JP", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
   --bg: var(--light, #1c1c1c); --fg: var(--dark, #dadada); --muted: var(--gray, #b3b3b3);
   --accent: var(--secondary, #a68af9); --chip: #ffffff1f; color-scheme: dark; }
 html[saved-theme="light"] #shorts { --bg: var(--light, #ffffff); --fg: var(--dark, #222222);
@@ -493,7 +498,7 @@ html[saved-theme="light"] body { background:var(--light, #ffffff); }
 #shorts .card .meta .read { color:var(--accent); text-decoration:none; font-weight:600; align-self:flex-start; }
 
 #shorts .fab { position:fixed; z-index:10; border:0; background:#0008; color:#fff; border-radius:999px;
-  font: 14px system-ui, sans-serif; text-decoration:none; padding:6px 12px; cursor:pointer; }
+  font: 14px "Gen Interface JP", system-ui, sans-serif; text-decoration:none; padding:6px 12px; cursor:pointer; }
 #shorts #home { top:12px; left:12px; }
 #shorts #filter { top:12px; right:12px; }
 #shorts #play { right:16px; bottom:calc(20px + env(safe-area-inset-bottom)); width:48px; height:48px; padding:0; font-size:18px; }
