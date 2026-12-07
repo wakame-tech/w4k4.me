@@ -143,6 +143,13 @@ plugins:
     order: 92
   - source: github:quartz-community/fonts
     enabled: true
+    # Gen Interface JP is loaded from jsDelivr in Head.tsx (not on Google Fonts).
+    options:
+      fontOrigin: local
+      body: '"Gen Interface JP", system-ui, -apple-system, sans-serif'
+      interface: '"Gen Interface JP", system-ui, -apple-system, sans-serif'
+      header: '"Gen Interface JP Display", "Gen Interface JP", system-ui, -apple-system, sans-serif'
+      code: '"IBM Plex Mono", ui-monospace, monospace'
   - source: github:quartz-community/remove-draft
     enabled: false
   - source: github:quartz-community/explicit-publish

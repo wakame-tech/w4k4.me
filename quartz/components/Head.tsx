@@ -63,6 +63,15 @@ export default (() => {
             )}
           </>
         )}
+        {/* Gen Interface JP (https://gen.typesetting.jp/) is not on Google Fonts; load it from jsDelivr. custom.scss points --bodyFont / --headerFont at it. */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        {["400", "600", "700", "display-700"].map((w) => (
+          <link
+            key={w}
+            rel="stylesheet"
+            href={`https://cdn.jsdelivr.net/npm/gen-interface-jp@0.8.1/cdn/${w}.css`}
+          />
+        ))}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 

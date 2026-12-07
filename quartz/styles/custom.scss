@@ -2,6 +2,28 @@
 
 // put your custom CSS here!
 
+// Gen Interface JP (Inter + Noto Sans JP), loaded from jsDelivr in Head.tsx.
+// Not on Google Fonts, so it overrides the typography vars instead of going
+// through quartz.config.yaml (a bad family there breaks the whole Google Fonts
+// request). Code font stays IBM Plex Mono. quartz-themes (loaded after this
+// file) redefines the font vars on `:root:root[saved-theme=...]`, so this
+// selector has to outrank it; its -override/-hN- vars are the theme's hooks.
+:root:root:root,
+:root:root:root[saved-theme] {
+  --gen-body: "Gen Interface JP", system-ui, -apple-system, sans-serif;
+  --gen-display: "Gen Interface JP Display", "Gen Interface JP", system-ui, -apple-system, sans-serif;
+  --bodyFont: var(--gen-body);
+  --headerFont: var(--gen-display);
+  --titleFont: var(--gen-display);
+  --font-text-override: var(--gen-body);
+  --font-interface-override: var(--gen-body);
+  --font-text: var(--gen-body);
+  --font-interface: var(--gen-body);
+  @for $i from 1 through 6 {
+    --h#{$i}-font: var(--gen-display);
+  }
+}
+
 // The graph script reads these theme colors with getPropertyValue() and parses
 // them itself. quartz-themes defines some as `hsl(calc(...))`, which an
 // unregistered custom property returns verbatim. Registering them as <color>
