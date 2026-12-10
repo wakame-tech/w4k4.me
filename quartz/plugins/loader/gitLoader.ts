@@ -428,7 +428,7 @@ export async function installPlugin(
       // Check if existing entry is already a symlink to the right place
       try {
         const stat = fs.lstatSync(pluginDir)
-        if (stat.isSymbolicLink() && fs.realpathSync(pluginDir) === fs.realpathSync(spec.repo)) {
+        if (stat.isSymbolicLink() && fs.readlinkSync(pluginDir) === fs.realpathSync(spec.repo)) {
           if (options.verbose) {
             console.log(styleText("cyan", `→`), `Plugin ${spec.name} already linked`)
           }
@@ -439,9 +439,12 @@ export async function installPlugin(
       }
     }
 
-    // Clean up if force reinstall or existing non-symlink entry
-    if (fs.existsSync(pluginDir)) {
-      const stat = fs.lstatSync(pluginDir)
+    // Clean up if force reinstall or existing non-symlink entry. lstat, not
+    // existsSync: a dangling symlink (e.g. into a deleted temp dir left by
+    // scripts/preview-unpublished.sh) reports as missing but blocks symlinkSync.
+    const existing = fs.lstatSync(pluginDir, { throwIfNoEntry: false })
+    if (existing) {
+      const stat = existing
       if (stat.isSymbolicLink()) {
         fs.unlinkSync(pluginDir)
       } else {
@@ -459,7 +462,9 @@ export async function installPlugin(
       console.log(styleText("cyan", `→`), `Linking ${spec.name} from ${spec.repo}...`)
     }
 
-    fs.symlinkSync(spec.repo, pluginDir, "dir")
+    // Link to the real path so a build run through a symlinked scratch dir
+    // doesn't leave links into that (temporary) dir.
+    fs.symlinkSync(fs.realpathSync(spec.repo), pluginDir, "dir")
 
     if (options.verbose) {
       console.log(styleText("green", `✓`), `Linked ${spec.name}`)
