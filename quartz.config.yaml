@@ -195,14 +195,19 @@ plugins:
   - source: github:quartz-community/explorer
     enabled: true
     options:
-      # Date-prefixed names (blog/20250701_*, yearly/2025, monthly/2025/03)
-      # sort newest first; everything else keeps the default title order.
+      # Folders named by words come first, then date-prefixed names
+      # (blog/20250701_*, yearly/2025, monthly/2025/03) newest first, with a
+      # series folder (blog/20261218_worldline/) at its date among the posts,
+      # then the rest by title. Inside a series folder under blog/, the
+      # numbered parts (01_*, 02_*) sort in reading order.
       sortFn: |
         (a, b) => {
-          if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1;
-          const da = /^\d/.test(a.slugSegment), db = /^\d/.test(b.slugSegment);
-          if (da && db) return b.slugSegment.localeCompare(a.slugSegment, undefined, { numeric: true });
-          if (da !== db) return da ? -1 : 1;
+          const rank = (n) => (/^\d/.test(n.slugSegment) ? 1 : n.isFolder ? 0 : 2);
+          if (rank(a) !== rank(b)) return rank(a) - rank(b);
+          if (rank(a) === 1) {
+            const c = a.slugSegment.localeCompare(b.slugSegment, undefined, { numeric: true });
+            return a.slugSegments[0] === "blog" && a.slugSegments.length > 2 ? c : -c;
+          }
           return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: "base" });
         }
     layout:
