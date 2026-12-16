@@ -81,6 +81,16 @@ html[saved-theme] .note-properties-tags a.internal-link.tag-link {
   }
 }
 
+// The full-screen menu is as wide as the screen but starts at the page
+// padding (1rem), so its right end, and the end of long titles, was cut off.
+// Pad the right by that overhang plus an equal margin.
+@media all and #{$mobile} {
+  html .explorer > .explorer-content {
+    box-sizing: border-box;
+    padding-right: 2rem;
+  }
+}
+
 // The explorer's server HTML has no `collapsed` class; its script adds one
 // after load on phones. Until then the full-screen menu sits open over the
 // page, then animates shut. Keep it hidden unless the toggle has opened it
@@ -89,6 +99,13 @@ html[saved-theme] .note-properties-tags a.internal-link.tag-link {
   html .explorer:not([aria-expanded="true"]) > .explorer-content {
     visibility: hidden;
     transform: translateX(-100vw);
+
+    // Open folders set `visibility: visible` themselves, which shows through
+    // the hidden menu. The menu starts at the page padding, so its last 16px
+    // stay on screen and long titles poked out at the left edge.
+    .folder-outer {
+      visibility: hidden;
+    }
   }
 }
 
